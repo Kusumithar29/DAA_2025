@@ -1,42 +1,80 @@
-// Conceptual: Trie for prefix search + HashTable for metadata (file path)
 #include <bits/stdc++.h>
 using namespace std;
 
+// ---------------- TRIE ----------------
 struct Trie {
-    bool end=false;
-    array<Trie*,26> ch{};
-    void insert(const string &s){
-        Trie* cur = this;
-        for(char c: s){
-            int i = tolower(c)-'a';
-            if(i<0||i>=26) continue;
-            if(!cur->ch[i]) cur->ch[i]=new Trie();
-            cur = cur->ch[i];
+    bool end = false;
+    unordered_map<char, Trie*> child;
+};
+
+class TrieStore {
+public:
+    Trie* root = new Trie();
+
+    void insert(string s){
+        Trie* t = root;
+        for(char c : s){
+            if(!t->child[c]) t->child[c] = new Trie();
+            t = t->child[c];
         }
-        cur->end = true;
+        t->end = true;
     }
-    bool prefixExists(const string &p){
-        Trie* cur = this;
-        for(char c: p){
-            int i = tolower(c)-'a';
-            if(i<0||i>=26) continue;
-            if(!cur->ch[i]) return false;
-            cur = cur->ch[i];
+
+    bool startsWith(string p){
+        Trie* t = root;
+        for(char c : p){
+            if(!t->child[c]) return false;
+            t = t->child[c];
         }
         return true;
     }
 };
 
-int main(){
-    Trie trie;
-    unordered_map<string,string> meta; // docName -> storagePath
+// ----------- KMP SEARCH -----------
+vector<int> kmp(string t, string p){
+    int n=t.size(), m=p.size();
+    vector<int> lps(m), res;
 
-    // add document
-    trie.insert("income_certificate");
-    meta["income_certificate"] = "/server/docs/income.pdf";
+    for(int i=1, len=0;i<m;){
+        if(p[i]==p[len]) lps[i++] = ++len;
+        else if(len) len = lps[len-1];
+        else lps[i++] = 0;
+    }
 
-    // search prefix
-    cout << "prefix 'inc' exists? " << trie.prefixExists("inc") << "\n";
-    cout << "path: " << meta["income_certificate"] << "\n";
+    for(int i=0,j=0;i<n;){
+        if(t[i]==p[j]) i++, j++;
+        if(j==m) res.push_back(i-j), j=lps[j-1];
+        else if(i<n && t[i]!=p[j]) j? j=lps[j-1] : i++;
+    }
+    return res;
 }
 
+// ------------ DOCUMENT MANAGER -------------
+
+class DocumentSystem {
+    TrieStore trie;
+    unordered_map<string,string> store; // title → content
+
+public:
+    void addDoc(string title, string content){
+        trie.insert(title);
+        store[title] = content;
+    }
+
+    bool prefixSearch(string prefix){
+        return trie.startsWith(prefix);
+    }
+
+    vector<int> searchInside(string title, string word){
+        return kmp(store[title], word);
+    }
+};
+
+int main(){
+    DocumentSystem ds;
+    ds.addDoc("report2024","This is government report for e-governance.");
+    cout << ds.prefixSearch("rep") << endl;
+
+    auto pos = ds.searchInside("report2024","govern");
+    cout << "Found at index: " << pos[0];
+}
