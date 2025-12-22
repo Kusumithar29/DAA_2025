@@ -1,1 +1,75 @@
+{
+  "home": {
+    "homeId": "H001",
+    "ownerName": "Kusumitha Ronad",
+    "location": "Bengaluru",
+    "tariffPlan": "Residential"
+  },
+
+  "appliances": [
+    {
+      "applianceId": "A101",
+      "name": "Refrigerator",
+      "type": "Kitchen",
+      "latestConsumption": 1.8,
+      "threshold": 2.5,
+      "energyReadings": [
+        { "timestamp": "2025-12-20T08:00:00", "units": 1.2 },
+        { "timestamp": "2025-12-20T12:00:00", "units": 1.5 },
+        { "timestamp": "2025-12-20T18:00:00", "units": 1.8 }
+      ]
+    },
+    {
+      "applianceId": "A102",
+      "name": "Air Conditioner",
+      "type": "Bedroom",
+      "latestConsumption": 4.2,
+      "threshold": 3.5,
+      "energyReadings": [
+        { "timestamp": "2025-12-20T08:00:00", "units": 3.6 },
+        { "timestamp": "2025-12-20T12:00:00", "units": 4.0 },
+        { "timestamp": "2025-12-20T18:00:00", "units": 4.2 }
+      ]
+    }
+  ],
+
+  "usageAnalytics": {
+    "dailyUsage": {
+      "A101": [1.2, 1.5, 1.8],
+      "A102": [3.6, 4.0, 4.2]
+    },
+    "averageUsage": {
+      "A101": 1.5,
+      "A102": 3.9
+    }
+  },
+
+  "tariffRates": {
+    "peak": 8.0,
+    "offPeak": 5.0,
+    "slabs": [
+      { "limit": 100, "rate": 4.5 },
+      { "limit": 200, "rate": 6.0 },
+      { "limit": 500, "rate": 7.5 }
+    ]
+  },
+
+  "costPrediction": {
+    "dailyEstimatedCost": 62.50,
+    "weeklyEstimatedCost": 437.50,
+    "monthlyEstimatedCost": 1875.00
+  },
+
+  "alerts": [
+    {
+      "alertId": "AL9001",
+      "applianceId": "A102",
+      "message": "Energy usage exceeded threshold",
+      "averageConsumption": 4.1,
+      "threshold": 3.5,
+      "timestamp": "2025-12-20T18:05:00",
+      "status": "Triggered"
+    }
+  ]
+}
 
