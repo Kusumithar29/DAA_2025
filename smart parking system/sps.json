@@ -1,1 +1,93 @@
+{
+  "parkingLot": {
+    "lotId": "PARK01",
+    "location": "City Center Mall",
+    "totalSlots": 5
+  },
+
+  "parkingSlots": {
+    "S1": {
+      "status": "Free",
+      "vehicleNo": null,
+      "timeIn": null
+    },
+    "S2": {
+      "status": "Occupied",
+      "vehicleNo": "KA05AB1234",
+      "timeIn": "2025-12-22T10:15:00"
+    },
+    "S3": {
+      "status": "Free",
+      "vehicleNo": null,
+      "timeIn": null
+    },
+    "S4": {
+      "status": "Occupied",
+      "vehicleNo": "KA03CD5678",
+      "timeIn": "2025-12-22T09:45:00"
+    },
+    "S5": {
+      "status": "Free",
+      "vehicleNo": null
+    }
+  },
+
+  "entryExitQueue": [
+    {
+      "requestId": "REQ1001",
+      "vehicleNo": "KA01EF9999",
+      "type": "ENTRY",
+      "timestamp": "2025-12-22T11:00:00"
+    },
+    {
+      "requestId": "REQ1002",
+      "vehicleNo": "KA03CD5678",
+      "type": "EXIT",
+      "timestamp": "2025-12-22T11:02:00"
+    }
+  ],
+
+  "vehicleLogs": [
+    {
+      "vehicleNo": "KA05AB1234",
+      "slotId": "S2",
+      "timeIn": "2025-12-22T10:15:00",
+      "timeOut": null
+    },
+    {
+      "vehicleNo": "KA03CD5678",
+      "slotId": "S4",
+      "timeIn": "2025-12-22T09:45:00",
+      "timeOut": null
+    }
+  ],
+
+  "billingRates": {
+    "hourlyRate": 40,
+    "gracePeriodMinutes": 10,
+    "overstayFinePerHour": 100
+  },
+
+  "payments": [
+    {
+      "vehicleNo": "KA05AB1234",
+      "slotId": "S2",
+      "durationMinutes": 75,
+      "amount": 80,
+      "paymentStatus": "Pending"
+    }
+  ],
+
+  "overstayAlerts": [
+    {
+      "alertId": "AL9001",
+      "vehicleNo": "KA03CD5678",
+      "slotId": "S4",
+      "allowedMinutes": 90,
+      "elapsedMinutes": 120,
+      "message": "Overstay detected. Fine applicable.",
+      "timestamp": "2025-12-22T11:00:00"
+    }
+  ]
+}
 
